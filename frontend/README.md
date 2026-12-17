@@ -1,5 +1,10 @@
 # AI-IDS Frontend Plan
 
+> **Current authentication (SCRUM-99):** startup now requires login before the
+> dashboard. See [Authentication setup and demo checklist](AUTHENTICATION.md)
+> for backend startup (port 5001), configuration, and opt-in offline mock demos.
+> The Sprint 1 plan below is historical; IDS data remains mock/synthetic.
+
 **Owner:** Terry Li  
 **Role:** Frontend, Dashboard & Threat Response Developer  
 **Sprint:** Sprint 1 - Goal, Scope, Architecture, and Implementation Planning
@@ -303,17 +308,19 @@ The Sprint 1 frontend skeleton is a local Tkinter application and is intentional
 From the repository root:
 
 ```bash
-python -m frontend
+uv sync --locked
+uv run ai-ids
 ```
 
 This launches the Tkinter application through `frontend/__main__.py`.
+Install uv first; see [development setup](../docs/development_setup.md).
 
 ### Run the mock service tests
 
 From the repository root:
 
 ```bash
-python -m unittest frontend.tests.test_mock_ids_service
+uv run python -m unittest frontend.tests.test_mock_ids_service
 ```
 
 The test suite uses Python's built-in `unittest` module. No additional test dependency is required.

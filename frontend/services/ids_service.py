@@ -21,6 +21,14 @@ class IDSService(ABC):
         """Return alert records for presentation."""
 
     @abstractmethod
+    def load_capture_file(self, path: str | Path) -> dict[str, Any]:
+        """Run signature detection over a saved capture file.
+
+        Flagged packets become alerts. Returns a summary and per-packet rows.
+        Raises ValueError when the file cannot be read as a capture.
+        """
+
+    @abstractmethod
     def get_alert_reviews(self) -> list[dict[str, Any]]:
         """Return mock or backend-provided alert review records."""
 
@@ -47,6 +55,9 @@ class IDSService(ABC):
     @abstractmethod
     def get_banned_ips(self) -> list[dict[str, Any]]:
         """Return currently blocked IP records."""
+    @abstractmethod
+    def validate_ip(self, ip_address: str) -> dict[str, Any]:
+        """Validate and normalize an IPv4 or IPv6 address."""
 
     @abstractmethod
     def block_ip(self, ip_address: str) -> dict[str, Any]:
